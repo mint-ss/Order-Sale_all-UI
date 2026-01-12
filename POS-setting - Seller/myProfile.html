@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>မေတ္တာမွန် | My Profile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+   <style>
+    * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-blue: #4c9aff; /* Main Blue Color */
+   --primary-blue-faint: #b0d2fd;;
+    --primary-blue-body: #DEEBFF;
+    --light-gray-bg: #F1F1F1;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --primary-font-color:#0065ff;
+}
+
+body {
+    background-color: var(--primary-blue-faint);
+    min-height: 100vh;
+    /* padding: 5px 0px; */
+}
+
+.dashboard-container {
+    padding: 0px;
+}
+  
+
+    /* =====================
+       2. NAVBAR
+    ===================== */
+   .main-header {
+    background-color: var(--primary-blue-faint);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    box-shadow: var(--card-shadow);
+    
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-left: -10px;
+}
+.logo h3{
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    margin-top: 7px;
+    display: block;
+}
+
+.SLogo{
+    width: 50px;
+    height: 50px; 
+    border-radius: 50%; 
+    margin-right: 5px; 
+}
+
+/* Desktop Navigation (Hidden on Mobile by Default) */
+.desktop-nav {
+    display: none; 
+    flex-grow: 1;
+    margin-left: 0px;
+}
+
+.desktop-nav .nav-link {
+    color: #555;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 450;
+    padding: 5px 15px;
+    margin-right: 15px;
+    margin-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+
+.desktop-nav .nav-link.active {
+    color: var(--primary-font-color);
+    border-bottom: 3px solid var(--primary-font-color);
+}
+
+.user-info {
+    text-align: right;
+    line-height: 1.3;
+    margin-right: 20px;
+     margin-left: 14%;
+    /* Removed the fixed margin-left: 26% which breaks layout */
+}
+
+.user-greeting {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary-font-color);
+    display: block;
+}
+
+.nice-day {
+    font-size: 12px;
+    color: var(--primary-font-color);
+    display: block;
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    display: block; 
+}
+
+/* Mobile Pop-up Navigation */
+.mobile-nav-menu {
+    display: none;
+    position: absolute;
+    top: 60px; 
+    right: 15px;
+    background-color: white;
+    box-shadow: var(--card-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    padding: 10px;
+    flex-direction: column;    
+}
+
+.mobile-nav-menu.visible {
+    display: flex;
+}
+
+.mobile-nav-menu .nav-link {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+.mobile-nav-menu .nav-link.active {
+    color: var(--primary-font-color);
+    font-weight: 600;
+}
+.mobile-nav-menu .nav-link:last-child {
+    border-bottom: none;
+}
+
+    /* MAIN CONTENT STYLES */
+    .main-content {
+    padding: 20px 15px;
+    background-color: var(--primary-blue-body);
+    border-radius: 30px 30px 0px 0px;
+}
+
+    .content { 
+      padding: 0;
+    background-color: #fff;
+    border-radius: 20px;
+} 
+    .section-grid { display:flex; gap:18px; flex-wrap:wrap; align-items:stretch; }
+    
+    .profile-section { 
+        background:white; 
+        padding:20px 20px; 
+        border-radius:8px; 
+        flex:1; 
+        min-width:280px; 
+    }
+    
+    #profile-section {
+        justify-content: center;
+        background-color: var(--primary-blue-body);
+    }
+    
+    #profile-section .profile-section {
+        flex: 0 1 500px; /* Max width 500px */
+        width: 100%;
+    }    
+   
+    .title {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      text-align: center;
+      color: #333;
+    }
+
+    /* VIEW PROFILE STYLES (NEW) */
+    .profile-view-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .view-label {
+        font-weight: 500;
+        font-size: 0.85rem;
+        color: #888;
+        margin-top: 15px;
+        margin-bottom: 2px;
+    }
+
+    .read-only-value {
+        font-size: 1rem;
+        color: #333;
+        font-weight: 500;
+        padding-bottom: 8px;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+    }
+
+    /* PHOTO */
+    .photo-display { 
+        display:flex; 
+        justify-content:center; 
+        margin-bottom:20px; 
+    }
+    .photo-circle { 
+        position:relative; 
+        width:100px; 
+        height:100px; 
+        border-radius:50%; 
+        background:#f0f0f0; 
+        overflow:hidden; 
+        display:flex; 
+        align-items:center; 
+        justify-content:center; 
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .photo-circle img { 
+        width:100%; 
+        height:100%; 
+        object-fit:cover; 
+    }
+
+
+    /* MEDIA QUERIES */
+    @media (max-width:767px) {
+      .section-grid { flex-direction:column; }
+    }
+
+   @media (min-width: 768px) {
+    .dashboard-container {
+        margin: 0px auto;
+        min-height: calc(100vh - 40px);
+    }
+    
+    /* Header/Nav Adjustments */
+    .main-header {
+        padding: 15px 20px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    
+    .logo {
+    display: flex;
+    justify-content: space-between;
+    /* margin-right: 30%; */
+    margin-left: 20px;
+    /* margin-top: -3px; */
+    }
+   .logo h3{
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    color: #333333;
+    margin-top: 7px;
+    }
+
+    .SLogo{
+    width: 50px;
+    height: 50px; 
+    border-radius: 50%; 
+    margin-right: 5px; 
+   
+}
+    
+    .menu-toggle {
+        display: none; /* Hide hamburger menu */
+    }
+    
+    .desktop-nav {
+        display: flex; /* Show desktop navigation */
+        
+        margin-left: 25%;
+    }
+
+    .user-info {
+        margin-left: auto;
+    }
+
+    .main-content {
+        padding: 20px 60px;
+        border-radius: 40px;
+        box-shadow: 0px -2px 6px #7777771c;
+    }
+}
+   
+
+
+
+
+
+    /* =====================
+       7. LOGOUT MODAL STYLES 
+    ===================== */
+    
+
+/* logout confirmation modal css */
+
+/* Custom CSS for Modal */
+
+/* Modal ကို အလယ်မှာထားဖို့နဲ့ နောက်ခံကို အမဲရောင် အကြည်ရောင်ထားဖို့ */
+.logoutmodal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* အကြည်ရောင် အမဲရောင် နောက်ခံ */
+    display: none; /* မူလအခြေအနေတွင် ဖျောက်ထားမည် */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* တခြား element များရဲ့ အပေါ်မှာ ရှိနေစေဖို့ */
+}
+
+/* Modal Box အတွင်းပိုင်း */
+.logoutmodal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px; /* Modal ရဲ့ အကျယ်ကို ကန့်သတ်ခြင်း */
+    transform: scale(0.9);
+    transition: transform 0.3s ease-out;
+}
+
+/* Modal ပေါ်လာရင် အနည်းငယ် ချဲ့ပြရန် (လှပစေရန်) */
+.logoutmodal-overlay.active .logoutmodal-content {
+    transform: scale(1);
+}
+.logoutmodal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.logoutmodal-header h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.logoutmodal-body p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.logoutmodal-footer {
+    display: flex;
+    justify-content: flex-end; /* ခလုတ်တွေကို ညာဘက်သို့ ပို့ရန် */
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* ခလုတ်များ */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-cancel {
+    background-color: #f1f1f1;
+    color: #333;
+}
+
+.btn-cancel:hover {
+    background-color: #ddd;
+}
+
+.btn-confirm {
+    background-color: #dc3545; /* အနီရောင် (Log Out အတွက်) */
+    color: white;
+}
+
+.btn-confirm:hover {
+    background-color: #c82333;
+}
+
+/* Anchor Tag ကိုလည်း အနည်းငယ် ဒီဇိုင်းပြုပြင်နိုင်သည် */
+a#logoutLink {
+    text-decoration: none;
+    /* color: #007bff; */
+    cursor: pointer;
+}
+
+
+
+
+
+  </style>
+</head>
+<body>
+
+ <div class="dashboard-container">
+   <header class="main-header">
+            <div class="logo">
+                <img class="SLogo" src="img/logo.jpg" alt="Software Logo">
+                <h3>မေတ္တာမွန်</h3>
+            </div>
+            
+            <nav class="desktop-nav">
+                <!-- <a href="#" class="nav-link ">Dashboard</a> -->
+                <a href="reportUser.html" class="nav-link">Report</a>
+                <a href="../form.html" class="nav-link">Forms</a>
+                <a href="myProfile.html" class="nav-link active">Setting</a>
+                <a href="../index.html"  id="logoutLink" onclick="return showLogoutModal(event)" class="nav-link">Log Out</a>
+            </nav>
+           
+
+            <div class="user-info">
+                 <span class="user-greeting">Hi <span class="user-greeting" id="username">Johny</span></span>
+                <span class="nice-day">Have a nice day!</span>
+            </div>
+
+            <button class="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fa fa-bars"></i>
+            </button>
+            
+        </header>
+        
+        <nav id="mobileNavMenu" class="mobile-nav-menu">
+            <!-- <a href="#" class="nav-link">Dashboard</a> -->
+            <a href="reportUser.html" class="nav-link">Report</a>
+            <a href="../form.html" class="nav-link">Forms</a>
+            <a href="myProfile.html" class="nav-link active">Setting</a>
+            <a href="../index.html"  id="logoutLink" onclick="return showLogoutModal(event)" class="nav-link">Log Out</a>
+        </nav>
+
+
+
+
+
+
+
+
+
+        
+<div id="logoutModal" class="logoutmodal-overlay">
+        <div class="logoutmodal-content">
+            <div class="logoutmodal-header">
+                <h3>အကောင့်မှ ထွက်မည်လား?</h3>
+            </div>
+            <div class="logoutmodal-body">
+                <p>သင့်အကောင့်မှ တကယ်တမ်း ထွက်ခွာ (Log Out) လိုပါသလား?</p>
+            </div>
+            <div class="logoutmodal-footer">
+                <button id="cancelBtn" class="btn btn-cancel">မထွက်တော့ပါ</button>
+                
+                <button id="logoutConfirmBtn" class="btn btn-confirm">Log Out</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+  <div class="main-content">
+   
+  <div class="content">
+
+   <div id="profile-section" class="section-grid profile">
+      <div class="profile-section">
+        <h2 class="title">My Profile</h2>
+        
+        <div class="profile-view-container">
+            <div class="photo-display">
+                <div class="photo-circle">
+                    <img id="viewProfilePhoto" src="user.png" alt="Profile Photo">
+                </div>
+            </div>
+
+            <label class="view-label">Name</label>
+             <div id="viewName" class="read-only-value">Loading...</div>
+
+             <label class="view-label">Email</label>
+             <div id="viewGmail" class="read-only-value">Loading...</div>
+
+             <label class="view-label">Phone</label>
+             <div id="viewPhone" class="read-only-value">Loading...</div>
+
+             <label class="view-label">Role</label>
+             <div id="viewRole" class="read-only-value">Loading...</div>
+             
+             </div>
+
+      </div>
+    </div>
+
+  </div>
+  </div>
+ </div>
+<footer style="text-align: center; margin-top: 20px; font-size: 13px; color:#0000009c; margin-bottom: 15px;">© 2025 Magway Software House.All rights reserved.</footer>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    // 1. Mobile Navigation Toggle (Hamburger Menu)
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobileNavMenu = document.getElementById('mobileNavMenu');
+
+    menuToggle.addEventListener('click', () => {
+        mobileNavMenu.classList.toggle('visible');
+    });
+
+    // 2. Close mobile menu logic
+    const navLinks = mobileNavMenu.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            mobileNavMenu.classList.remove('visible');
+        });
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+            mobileNavMenu.classList.remove('visible');
+        }
+    });
+
+    // 3. LOAD PROFILE (View Only)
+    loadProfileView();
+});
+
+    // ----------------- PROFILE VIEW LOGIC -----------------
+    
+    function loadProfileView() {
+      // Attempt to get data from localStorage
+      // const savedProfile = JSON.parse(localStorage.getItem("myProfile"));
+      
+      // Default values if no profile is saved
+      const data =  {
+          name: "Johny Doe",
+          gmail: "johny@example.com",
+          phone: "09 123 456 789",
+          role: "seller",
+          photo: "img/user.png"
+      };
+
+      // Update text content (No input values anymore)
+      document.getElementById("viewName").textContent = data.name;
+      document.getElementById("viewGmail").textContent = data.gmail;
+      document.getElementById("viewPhone").textContent = data.phone;
+      document.getElementById("viewRole").textContent = data.role; // Capitalize first letter usually looks better
+
+      // Update Photo
+      const viewPhoto = document.getElementById("viewProfilePhoto");
+      if (data.photo && data.photo !== "user.png") {
+         viewPhoto.src = data.photo;
+      } else {
+         viewPhoto.src = "user.png"; // Or your placeholder path
+      }
+    }
+
+
+
+
+
+
+
+
+
+
+
+    
+    // =====================
+    // 5. LOGOUT MODAL FUNCTIONALITY  
+    // =====================
+    
+
+// logout modal function js
+const logoutModal = document.getElementById('logoutModal');
+const logoutConfirmBtn = document.getElementById('logoutConfirmBtn');
+const cancelBtn = document.getElementById('cancelBtn');
+
+// 1. Anchor Tag ကို နှိပ်တဲ့အခါ အလုပ်လုပ်မယ့် Function
+function showLogoutModal(event) {
+    // <a> tag ရဲ့ မူလလုပ်ဆောင်ချက် (page ကိုပြောင်းတာ) ကို အရင်ဆုံး တားဆီးထားမယ်။
+    event.preventDefault(); 
+    
+    // Modal ကို မျက်နှာပြင်ပေါ် ပြသဖို့
+    logoutModal.style.display = 'flex';
+    // CSS Transition လှလှလေး ပေါ်လာဖို့ 'active' class ကို ဖြည့်လိုက်တာ။ (အပေါ်က CSS ကိုကြည့်ပါ)
+    setTimeout(() => {
+        logoutModal.classList.add('active');
+    }, 10); 
+
+    // <a> tag မှာ ပါတဲ့ href တန်ဖိုးကို ယူထားမယ် (e.g. "index.html")
+    const targetUrl = event.currentTarget.href;
+
+    // Log Out ခလုတ်ကို နှိပ်တဲ့အခါ ဘယ်ကိုသွားရမလဲဆိုတာ မှတ်ထားဖို့
+    logoutConfirmBtn.onclick = function() {
+        // Modal ကို ပိတ်မယ်
+        closeLogoutModal();
+        // Log Out လုပ်ပြီးနောက် သတ်မှတ်ထားတဲ့ Link ကို သွားမယ်
+        window.location.href = targetUrl;
+        
+        // *မှတ်ချက်: ဒီနေရာမှာ Server side Log out API ကို ခေါ်ဆိုပြီးမှ Redirect လုပ်သင့်ပါတယ်။
+        // ဥပမာ- callLogoutAPI().then(() => { window.location.href = targetUrl; });
+    };
+
+    // return false; (or  event.preventDefault(); same behavior), ကိုပြန်ပေးရင် <a> tag ရဲ့ href ကို လုံးဝ မသွားစေတော့ပါ။
+    return false; 
+}
+
+// 2. Modal ကို ပိတ်တဲ့ Function
+function closeLogoutModal() {
+    logoutModal.classList.remove('active');
+    // Animation ပြီးအောင် စောင့်ပြီးမှ display ကို none လုပ်မယ်
+    setTimeout(() => {
+        logoutModal.style.display = 'none';
+    }, 300); 
+}
+
+
+// 3. Cancel ခလုတ်နှိပ်ခြင်း (Event Listener)
+cancelBtn.addEventListener('click', closeLogoutModal);
+
+// 4. Modal အပြင်ဘက်ကို နှိပ်ရင် ပိတ်စေဖို့ (Event Listener)
+logoutModal.addEventListener('click', (e) => {
+    // နှိပ်တဲ့နေရာက modal-overlay ကိုယ်တိုင်ဟုတ်လား စစ်ကြည့်မယ်
+    if (e.target.id === 'logoutModal') {
+        closeLogoutModal();
+    }
+});
+
+
+
+
+
+   
+  </script>
+</body>
+</html>

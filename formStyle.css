@@ -1,0 +1,695 @@
+@font-face{
+    font-family: 'BusyFont';
+    src: url('fonts/SM09_BeeZee Font/SM09_BeeZee-Regular.ttf') format('truetype');
+}
+@font-face{
+    font-family: 'AKa10';
+    src: url('fonts/A Ka 10/Aka10-Light.ttf') format('truetype');
+}
+
+/* Global Styles and Reset */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary-blue: #4c9aff; /* Main Blue Color */
+    --primary-blue-faint: #b0d2fd;
+    --light-gray-bg: #F1F1F1;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+body {
+    background-color: var(--primary-blue-faint);
+    min-height: 100vh;
+    /* padding: 5px 0px; */
+}
+
+.dashboard-container {
+    padding: 0px;
+}
+
+/* -------------------------------------- */
+/* 1. Header & Navigation Styles */
+/* -------------------------------------- */
+
+.main-header {
+    background-color: var(--primary-blue-faint);
+    padding: 15px 20px;
+    display: flex;
+    justify-content:center;
+    align-items: center;
+    box-shadow: var(--card-shadow);
+}
+
+.logo {
+    display: flex;
+    justify-content: space-between;
+    margin-left: -8px;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.521);
+    border-radius: 12px;
+    padding: 1px;
+    padding-right: 20px;
+    border-radius: 50px;
+    
+    border: 2px solid rgba(255, 255, 255, 0.342);
+}
+.logo h3{
+    font-size: 17px;
+    font-weight: 550;
+    color: #000000;
+    margin-top: 7px;
+    display: block;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+}
+
+.SLogo{
+    width: 50px;
+    height: 50px; 
+    border-radius: 50%; 
+    margin-right: 5px; 
+    /* margin-top: 0px; */
+    /* margin-bottom: -2px; */
+}
+
+/* Desktop Navigation (Hidden on Mobile) */
+.desktop-nav {
+    display: none; 
+    flex-grow: 1;
+    margin-left: 0px;
+}
+
+.desktop-nav .nav-link {
+    color: #333;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 450;
+    padding: 5px 15px;
+    margin-right: 15px;
+    margin-bottom: 5px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+}
+.desktop-nav .nav-link:hover{
+    color: #0066ffa5;
+}
+.desktop-nav .nav-link.active {
+    color: #0065ff;
+    border-bottom: 3px solid #0065ff;
+}
+
+.user-info {
+    text-align: right;
+    line-height: 1.3;
+    margin-right: 20px;
+    margin-left: 11%;
+    font-family: 'AKa10';
+}
+
+.user-greeting {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'AKa10';
+    color: #0065ff;
+    display: block;
+}
+
+.nice-day {
+    font-size: 12px;
+    color: #555;
+    display: block;
+}
+
+/* Mobile Menu Toggle (Only on Mobile) */
+.menu-toggle {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    display: block; /* Show on mobile */
+}
+
+/* Mobile Pop-up Navigation */
+.mobile-nav-menu {
+    display: none;
+    position: absolute;
+    top: 60px; /* Adjust based on header height */
+    right: 15px;
+    background-color: white;
+    box-shadow: var(--card-shadow);
+    border-radius: 8px;
+    z-index: 100;
+    padding: 10px;
+    flex-direction: column;
+}
+
+.mobile-nav-menu.visible {
+    display: flex;
+}
+
+.mobile-nav-menu .nav-link {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+}
+.mobile-nav-menu .nav-link.active {
+    color: var(--primary-blue);
+    font-weight: 600;
+}
+.mobile-nav-menu .nav-link:last-child {
+    border-bottom: none;
+}
+
+
+/* -------------------------------------- */
+/* 2. Main Content & Tabs */
+/* -------------------------------------- */
+
+.main-content {
+    padding: 20px 15px; /* Mobile padding */
+    background-color: #edf3fc;
+    border-radius: 20px 20px 0px 0px;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+    display: flex;
+    justify-content: center;
+    background-color: var(--light-gray-bg);
+    padding: 4px;
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+    margin-bottom: 20px;
+    border: 4px solid rgba(255, 255, 255, 0.29);
+}
+
+.tab-button {
+    flex: 1;
+    padding: 8px 5px;
+    border: none;
+    border-radius: 12px;
+    background-color: transparent;
+    color: #555;
+    font-weight: 450;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.tab-button.active {
+    background-color: var(--primary-blue);
+    color: white;
+    font-weight: 450;
+    padding: 10px 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Tab Content --- */
+.tab-content {
+    display: none;
+    padding: 30px 0px;
+    padding-bottom: 0px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.table-title {
+    margin-top: -20px;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #444;
+    
+    margin-left: 10px;
+}
+
+ .sentOrderCountBox{
+    background-color: white;
+    padding: 0px 12px;
+    border: dashed rgb(231, 231, 231) 3px;
+    margin-top: -8px;
+    border-radius: 10px;
+    height: 41px;
+    width: fit-content;
+    margin-right: 8px;
+}
+ .sentOrderCountBox p{
+    font-size: 14px;
+    font-family: 'AKa10';
+    font-weight: 550;
+    margin-top: 6px;
+}
+.sentOrderCountBox p span{
+    font-size: 14px;
+    color:var(--primary-blue);
+    font-family:'BusyFont';
+    font-weight:600;
+}
+
+ .sentExSaleCountBox{
+    background-color: white;
+    padding: 0px 12px;
+    border: dashed rgb(231, 231, 231) 3px;
+    margin-top: -8px;
+    border-radius: 10px;
+    height: 41px;
+    width: fit-content;
+    margin-right: 8px;
+}
+ .sentExSaleCountBox p{
+    font-size: 14px;
+    font-family: 'AKa10';
+    font-weight: 550;
+    margin-top: 6px;
+}
+.sentExSaleCountBox p span{
+    font-size: 14px;
+    color:var(--primary-blue);
+    font-family:'BusyFont';
+    font-weight:600;
+}
+
+/* --- Table Styles (Scrollable) --- */
+.table-outer-container {
+    /* background-color: white;
+    border: 10px solid #ffffff;
+    border-radius: 10px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    overflow-y: auto; /* Vertical Scroll 
+    max-height: 300px; /* Fixed height for vertical scroll  */
+
+    /* background-color: var(--light-gray-bg); */
+    padding: 10px;
+    padding-bottom: -20px;
+    border-radius: 15px;
+    max-height: 490px;
+    margin-bottom: 25px;
+}
+/* .routeTableData{
+
+} */
+
+.table-inner-container {
+    overflow-x: auto; /* Horizontal Scroll */
+    background-color: white;
+    border: 10px solid #ffffff;
+    border-radius: 10px;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+    overflow-y: auto; /* Vertical Scroll */
+    max-height: 470px;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 650px;/* Ensure table is wide enough to force horizontal scroll */
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 13px;
+    /* table-layout: fixed; Ensures columns respect min-widths */
+}
+.data-table th, .data-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #eee;
+    white-space: nowrap; /* Prevent wrapping in cells */
+}
+
+.data-table th {
+    background-color: #deebff;
+    color: #333;
+    font-weight: 600;
+    position: sticky; /* Keep header visible during vertical scroll */
+    top: 0;
+    z-index: 10;
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--light-gray-bg);
+}
+
+/* Column Widths */
+/* .col-checkbox { width: 40px; }
+.col-no { width: 50px; }
+.col-qty { width: 60px; }
+.col-unit { width: 80px; }
+.col-price { width: 90px; }
+.col-date { width: 90px; }
+.col-shop, .col-item, .col-remark, .col-extra { min-width: 100px; }  */
+
+/* Route Table Checkbox Styling */
+#routeTableData .col-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    vertical-align: middle;
+}
+
+/* --- Input Form Section --- */
+.input-form-section {
+    padding: 15px;
+    /* border: 1px solid #ddd; */
+    border-radius: 8px;
+    background: rgb(255, 255, 255);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.input-group label {
+    font-size: 0.8em;
+    color: #333;
+    /* margin-bottom: 3px; */
+    font-weight: 400;
+    font-family: AKa10;
+    margin-left: 5px;
+    margin-bottom: -10px;
+    position: relative;
+    width: fit-content;
+    padding: 0px 5px;
+    background-color: white;
+}
+
+/* Styling for Input/Select Fields */
+input[type="text"],
+input[type="number"],
+input[type="date"],
+select {
+    padding: 10px 10px;
+    padding-top: 15px;
+    padding-right: 10px;
+    border: 1px solid #dadada;
+    border-radius: 10px;
+    font-size: 0.9em;
+    background-color: #fff;
+    width: 100%;
+    position: static;
+}
+
+.sInput{
+    padding: 10px 10px;
+    padding-top: 15px;
+    padding-right: 0px;
+    border: 1px solid #dadada;
+    border-radius: 10px;
+    font-size: 0.9em;
+    background-color: #fff;
+    width: 100%;
+}
+
+/* Specific layout for the second row inputs (Qty/Unit/Price/Date) */
+.form-row-2 {
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.form-row-2 .half-width {
+    flex-basis: calc(50% - 10px); /* 2 items per row */
+    min-width: 100px;
+}
+
+.form-row-2 .full-width {
+    flex-basis: 100%; /* Price/Date takes full width */
+    margin-top: 5px;
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    
+    min-width: 80px;
+}
+
+.reset-btn {
+    background-color: #f04e4e; /* Red */
+    color: white;
+}
+
+.confirm-btn {
+    background-color: #5d9cec; /* Blue/Green */
+    color: white;
+}
+
+.send-btn{
+    background-color:rgb(246, 218, 76) ; /* Blue/Green */
+    color: rgb(46, 46, 46);
+    margin-top: -10px;
+    margin-bottom: 0px;
+}
+
+/* Specific button colors for each tab */
+#exclusiveSales .confirm-btn {
+    background-color: #5d9cec; 
+}
+#todayOrder .confirm-btn {
+    background-color: #5d9cec; 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* -------------------------------------- */
+/* 5. Desktop/Tablet Styles (> 768px) */
+/* -------------------------------------- */
+
+@media (min-width: 768px) {
+    
+    .dashboard-container {
+        padding: 0px 0px;
+        /* max-width: 1200px; */
+        margin: 0px auto;
+        min-height: calc(100vh - 40px);
+    }
+    
+    /* Header/Nav Adjustments */
+    .main-header {
+        padding: 12px 20px;
+        box-shadow: none;
+        border-radius: 0;
+    }
+    .logo {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 20px;
+    /* background-color: #0065ff; */
+    
+    }
+   .logo h3{
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: #333333;
+    margin-top: 8px;
+    }
+
+    .SLogo{
+    width: 50px;
+    height: 50px; 
+    border-radius: 50%; 
+    margin-right: 5px; 
+}
+
+    
+    .menu-toggle {
+        display: none; /* Hide hamburger menu */
+    }
+    
+    .desktop-nav {
+        display: flex; /* Show desktop navigation */
+        margin-left: 23%;
+    }
+
+    .user-info {
+        margin-left: auto;
+    }
+
+    .main-content {
+        padding: 20px 60px;
+        border-radius: 40px;
+        box-shadow: 0px -2px 6px #7777771c;
+    }
+
+
+
+/* Tab Navigation */
+.tab-navigation {
+    padding: 5px;
+    margin-bottom: -5px;
+}
+
+.tab-button {
+    padding: 12px 5px;
+    font-size: 14px;
+}
+
+.tab-button.active {
+    padding: 12px 5px;
+}
+
+.table-title {
+    margin-top: 0px;
+    font-size: 1.1em;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 15px;
+}
+.send-btn{
+    background-color:rgb(246, 218, 76) ; /* Blue/Green */
+    color: rgb(46, 46, 46);
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* logout confirmation modal css */
+
+/* Custom CSS for Modal */
+
+/* Modal ကို အလယ်မှာထားဖို့နဲ့ နောက်ခံကို အမဲရောင် အကြည်ရောင်ထားဖို့ */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* အကြည်ရောင် အမဲရောင် နောက်ခံ */
+    display: none; /* မူလအခြေအနေတွင် ဖျောက်ထားမည် */
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* တခြား element များရဲ့ အပေါ်မှာ ရှိနေစေဖို့ */
+}
+
+/* Modal Box အတွင်းပိုင်း */
+.modal-content {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px; /* Modal ရဲ့ အကျယ်ကို ကန့်သတ်ခြင်း */
+    transform: scale(0.9);
+    transition: transform 0.3s ease-out;
+}
+
+/* Modal ပေါ်လာရင် အနည်းငယ် ချဲ့ပြရန် (လှပစေရန်) */
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+.modal-header h3 {
+    margin-top: 0;
+    color: #333;
+    font-family: AKa10;
+}
+
+.modal-body p {
+    color: #555;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end; /* ခလုတ်တွေကို ညာဘက်သို့ ပို့ရန် */
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+/* ခလုတ်များ */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    
+}
+
+.btn-cancel {
+    background-color: #f1f1f1;
+    color: #333;
+    font-family: AKa10;
+}
+
+.btn-cancel:hover {
+    background-color: #ddd;
+}
+
+.btn-confirm {
+    background-color: #dc3545; /* အနီရောင် (Log Out အတွက်) */
+    color: white;
+    font-family: AKa10;
+}
+
+.btn-confirm:hover {
+    background-color: #c82333;
+}
+
+/* Anchor Tag ကိုလည်း အနည်းငယ် ဒီဇိုင်းပြုပြင်နိုင်သည် */
+a#logoutLink {
+    text-decoration: none;
+    /* color: #007bff; */
+    cursor: pointer;
+}
